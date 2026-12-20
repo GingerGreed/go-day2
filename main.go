@@ -1,25 +1,21 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/dustin/go-humanize"
+)
+
+func FormatBytes(b uint64) string {
+	return humanize.Bytes(b)
+}
+
+func FormatNumber(n int) string {
+	return humanize.Comma(int64(n))
+}
 
 func main() {
-	var arr [3]int
-	arr[0] = 1
-	arr[1] = 2
-	arr[2] = 3
-	fmt.Println("Mass = ", arr)
-
-	nums := []int{1, 2, 3}
-	nums = append(nums, 4, 5)
-	fmt.Println("Slice = ", nums)
-
-	fmt.Println("Brute for : ")
-	for i := 0; i < len(nums); i++ {
-		fmt.Println(nums[i])
-	}
-
-	fmt.Println("Range: ")
-	for index, value := range nums {
-		fmt.Printf("Index %d: Value %d\n", index, value)
-	}
+	fmt.Printf("1024 bytes = %s\n", FormatBytes(1024))
+	fmt.Printf("1073741824 bytes = %s\n", FormatBytes(1073741824))
+	fmt.Printf("1000000 -> %s\n", FormatNumber(1000000))
 }
